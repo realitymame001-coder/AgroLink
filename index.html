@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmLink – AI Farmer Marketplace</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- TensorFlow -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+
+</head>
+
+<body>
+
+<header>
+<h1>🌾 FarmLink</h1>
+<p>விவசாயிகளையும் அருகிலுள்ள வாங்குபவர்களையும் நேரடியாக இணைக்கும் தளம்</p>
+<button id="switchUser">⚙ பயனர் மாற்று</button>
+</header>
+
+<section id="roleSelect">
+<h2>நீங்கள் யார்?</h2>
+<button onclick="setRole('seller')">👨‍🌾 விற்பவர்</button>
+<button onclick="setRole('buyer')">🛒 வாங்குபவர்</button>
+</section>
+
+<section id="sellerDashboard" class="hidden">
+
+<h2>👨‍🌾 விற்பவர் டாஷ்போர்டு</h2>
+
+<div class="card">
+
+<h3>📷 காய்கறி ஸ்கேன்</h3>
+
+<video id="camera" autoplay></video>
+
+<button onclick="startCamera()">📷 கேமரா தொடங்கு</button>
+<button onclick="captureImage()">📸 படம் பிடி</button>
+
+<canvas id="canvas"></canvas>
+
+<p id="prediction"></p>
+
+</div>
+
+<div class="card">
+
+<h3>🎤 AI குரல் உதவியாளர்</h3>
+
+<button onclick="startVoiceAssistant()">🎤 AI உடன் பேச</button>
+
+<p id="aiStatus"></p>
+
+</div>
+
+<div class="card">
+
+<h3>📢 பயிர் வெளியிடு</h3>
+
+<input id="sellerName" placeholder="விற்பவரின் பெயர்">
+<input id="phone" placeholder="தொலைபேசி எண்">
+<input id="cropName" placeholder="பயிர் பெயர்">
+<input id="quantity" placeholder="அளவு (கிலோ)">
+<input id="price" placeholder="ஒரு கிலோ விலை">
+
+<button onclick="publishCrop()">📢 பயிரை வெளியிடு</button>
+
+<p id="priceCompare"></p>
+
+</div>
+
+</section>
+
+<section id="buyerMarketplace" class="hidden">
+
+<h2>🛒 சந்தை</h2>
+
+<div id="marketplace"></div>
+
+<div id="map"></div>
+
+</section>
+
+<footer>
+<p>FarmLink AI Hackathon Demo</p>
+</footer>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
